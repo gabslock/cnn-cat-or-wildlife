@@ -5,7 +5,7 @@ Group project for CA3 (Human Centric Deep Learning 2026, TU Dublin HCAIM).
 ## Summary
 The project classifies animal face images as **cat** or **wildlife** using two models:
 - **CNN** (black box), built with TensorFlow/Keras.
-- **Decision tree** (glass box), trained on 35 hand-crafted image features (RGB histograms, Sobel edge strength, LBP texture).
+- **Decision tree** (glass box), trained on 16 hand-crafted GLCM texture features (contrast, homogeneity, energy and correlation at four angles).
 
 Both models are compared, then explained with XAI techniques. The data comes from the Animal Faces dataset, using 1000 cat and 1000 wildlife images (resized to 64x64).
 
