@@ -14,7 +14,7 @@ My part (sections 1-2: introduction, dataset exploration and pre-processing for 
 Sections 1-2 coding is complete. Still need work on word count. Sections 3.1 and 3.2 hold placeholder models only. Sections 4-8 are empty headings.
 
 1. **Header, AI declaration (draft), Introduction.** The introduction is brief and could be expanded to a proper rationale of about 400 words.
-2. **Imports.** TensorFlow/Keras, sklearn, skimage, PIL, matplotlib. A GPU memory cap of 750 MB is set for the shared data science server.
+2. **Imports.** TensorFlow/Keras, sklearn, skimage, PIL, matplotlib, cv2, numpy. A GPU memory cap of 750 MB is set for the shared data science server.
 3. **2.1 Exploration.** `dataset/class0-wildlife` and `dataset/class1-cat` each hold 1000 images, randomly sampled from the full set. The classes are balanced and there are 2000 images in total. The notebook displays 5 sample images per class. The `.ipynb_checkpoints` folder is removed from `dataset/`.
 4. **2.2 CNN pre-processing.**
    - Seed 1, images resized to 64x64, RGB, batch size 32.
@@ -24,13 +24,16 @@ Sections 1-2 coding is complete. Still need work on word count. Sections 3.1 and
 5. **2.3 Decision tree pre-processing.**
    - Images are loaded as uint8 64x64 RGB into `X_raw` and `y`.
    - Stratified 80/20 split with seed 1 gives `X_train_raw`, `X_test_raw`, `y_train`, `y_test`.
-   - `extract_features()` builds 16 GLCM texture features per image, following Loddo and Di Ruberto (2021, https://doi.org/10.3390/jimaging7090171). The image is converted to grayscale with `cv2`, and `graycomatrix` uses distance 1, 256 levels, symmetric and normed. Four properties (contrast, homogeneity, energy, correlation) are taken at four angles (0°, 45°, 90°, 135°).
-   - The previous 35 features (RGB histograms, Sobel edge count, LBP) were replaced. The LBP warning is gone.
-   - Outputs are `X_train_feats` (1600x16), `X_test_feats` (400x16) and `feature_names` (e.g. `Contrast 0°`), plus an example feature printout for one image per class.
-   - New imports: `cv2`, `graycomatrix`, `graycoprops`.
+   - `extract_features()` builds 20 features per image (sources: https://ieeexplore.ieee.org/document/4309314/ and https://ieeexplore.ieee.org/document/1017623):
+     - 6 RGB statistics: mean and standard deviation of each channel (image scaled to 0-1).
+     - 4 GLCM texture features: contrast, homogeneity, energy and correlation. The image is converted to grayscale with `cv2`, and `graycomatrix` uses distance 1, 256 levels, symmetric and normed. Each property is averaged over four angles (0°, 45°, 90°, 135°).
+     - 10 LBP features: a normalised histogram of uniform LBP (P=8, R=1) with 10 bins.
+   - The earlier 16-feature GLCM-only version (four properties at four angles) was replaced by this set.
+   - Outputs are `X_train_feats` (1600x20), `X_test_feats` (400x20) and `feature_names` (e.g. `R Mean`, `GLCM Contrast`, `LBP 0`), plus an example feature printout for one image per class.
+   - Imports (now in the main imports cell): `cv2`, `numpy`, `matplotlib`, `graycomatrix`, `graycoprops`, `local_binary_pattern`.
 6. **3.1 and 3.2 placeholders** (explicitly marked "can be deleted"):
-   - CNN: one Conv2D(32), MaxPool, Dense(128) and a 2-unit softmax. It was trained for 5 epochs and reached about 0.91 validation accuracy (last run; results vary between runs). The loss is `sparse_categorical_crossentropy`.
-   - Decision tree: `DecisionTreeClassifier(max_depth=20)` reached about **0.675** test accuracy on the 16 GLCM features (same as with the old 35 features).
+   - CNN: one Conv2D(32), MaxPool, Dense(128) and a 2-unit softmax. It was trained for 5 epochs and reached about 0.89 validation accuracy (last run; results vary between runs). The loss is `sparse_categorical_crossentropy`.
+   - Decision tree: `DecisionTreeClassifier(max_depth=20)` reached about **0.705** test accuracy on the 20 features (up from 0.675 with the 16 GLCM-only features).
 
 ## Caveats and notes
 - The CNN's validation set is the Keras generator split. The decision tree's test set comes from sklearn `train_test_split`. These are **different splits** of the same data, so the two models are not evaluated on identical images. For a fair comparison and for XAI on specific images, use one shared split. Options are to build the CNN arrays from `X_train_raw`/`X_test_raw`, or to use `shuffle=False` generators and map filenames to the tree features.
@@ -51,7 +54,7 @@ Sections 1-2 coding is complete. Still need work on word count. Sections 3.1 and
    - Glass box: plot the tree (`plot_tree`), print the rules, show feature importances and trace decision paths for specific predictions.
    - Black box: Grad-CAM, plus LIME and/or SHAP.
    - Use at least 2 correct and 2 incorrect predictions per model, with the same images shown for both models where possible.
-4. **Discussion (6, about 1000 words, 20 marks).** Relate the XAI results to correct and incorrect predictions, for example whether the CNN focuses on faces or on backgrounds, and which texture features (GLCM contrast, homogeneity, energy, correlation) the tree relies on. Note the features no longer include colour, so colour-based explanations do not apply. Compare the two models and discuss the risks of bias.
+4. **Discussion (6, about 1000 words, 20 marks).** Relate the XAI results to correct and incorrect predictions, for example whether the CNN focuses on faces or on backgrounds, and which features (RGB statistics, GLCM texture or LBP patterns) the tree relies on. Compare the two models and discuss the risks of bias.
 5. **Summary and conclusion (8).** Relate the findings back to glass box versus black box.
 6. **Section 7, individual contributions.** List each member's work. Each student also uploads a separate document of at most 500 words.
 7. **Finalise.**
