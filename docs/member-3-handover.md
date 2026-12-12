@@ -6,11 +6,10 @@ Use the shared notebook at the integrated `dev` revision to start Section 5. Sec
 
 Open [the shared notebook](../CA3-cnn-cat-or-wildlife.ipynb) from a checkout containing `dataset/`, the [split manifest](../ca3_split_manifest.csv) and the [test predictions](../ca3_test_predictions.csv). Set the kernel's working directory to that checkout root. The verified environment used **Python 3.10.13, TensorFlow 2.12.0 and scikit-learn 1.2.2**.
 
-Member 2 will share `ca3_xai_models.zip` separately. Extract it at the project root so the checkpoints are available under `models/`. The group download link is still pending.
+The selected [CNN weights](../models/cnn_two_block.weights.h5) and [fitted decision tree](../models/decision_tree.joblib) are included under `models/`. Pull `dev` to get the checkpoints alongside the notebook and CSVs.
 
 | File | SHA-256 |
 | --- | --- |
-| `ca3_xai_models.zip` | `f48914a11c3452ea6ccb21b1a66102346d139f18bb61210ef352513bf4b3c3b2` |
 | `models/cnn_two_block.weights.h5` | `0ded68ff1351fb6ae7d99b8ebe8d885418c3c4e4869cb01634b49daf2869d7c1` |
 | `models/decision_tree.joblib` | `e790126ed6c88d0f370dbde05f762a4dcace055147069e755cb4c096acadee85` |
 | `ca3_split_manifest.csv` | `fecf221c3947652065ce2341597d86da1c111eb5d5ea1ec136358fcf2382d21b` |
