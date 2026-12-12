@@ -1,5 +1,9 @@
 # Handover: CA3 Cat or Wildlife (written by Gabriel for AI agents / teammates)
 
+## Progress update, 12 December 2026
+
+The notes below record Gabriel's original dataset and preprocessing work. Sections 3 and 4 are now complete, with both selected models evaluated on the same 400 test images. Use the Member 3 handover for the current results and model artifacts. [Sections 3 and 4 results commit](https://github.com/gabslock/cnn-cat-or-wildlife/commit/dfc2b5592e0fa00bd08d78c4c74c415f2b61493b) · [Member 3 handover](member-3-handover.md)
+
 ## Project
 - TU Dublin HCAIM, Human Centric Deep Learning 2026, CA3 (50% weighting, group work). Brief: `CA3-2026.pdf`.
 - Goal: binary image classification (cat vs wildlife) with two models, **CNN (black box)** and **Decision Tree (glass box)**, then apply **XAI** to both and compare.

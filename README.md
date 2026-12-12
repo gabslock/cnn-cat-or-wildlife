@@ -2,24 +2,19 @@
 
 Group project for CA3 (Human Centric Deep Learning 2026, TU Dublin HCAIM).
 
-## Summary
-The project classifies animal face images as **cat** or **wildlife** using two models:
-- **CNN** (black box), built with TensorFlow/Keras.
-- **Decision tree** (glass box), trained on 20 hand-crafted features: RGB statistics (mean and standard deviation per channel), GLCM texture (contrast, homogeneity, energy and correlation, averaged over four angles) and a 10-bin LBP histogram.
+## Project status
 
-Both models are compared, then explained with XAI techniques. The data comes from the Animal Faces dataset, using 1000 cat and 1000 wildlife images (resized to 64x64).
+The project classifies animal faces as cat or wildlife. The black-box CNN uses 64 × 64 RGB inputs. The glass-box decision tree uses 20 features from RGB colour statistics, GLCM texture and local binary patterns.
 
-The full work is in `CA3-cnn-cat-or-wildlife.ipynb`. It is still in progress: see `docs/gabriel-handover.md` for the current state and next steps.
+Sections 3 and 4 are complete. The selected two-block CNN and depth-5 decision tree were evaluated on the same 400 test images. Section 5 is the next stage. [Sections 3 and 4 results commit](https://github.com/gabslock/cnn-cat-or-wildlife/commit/dfc2b5592e0fa00bd08d78c4c74c415f2b61493b) · [Member 3 handover](docs/member-3-handover.md)
 
 ## Repository contents
-- `CA3-cnn-cat-or-wildlife.ipynb`: the notebook.
-- `dataset/class0-wildlife/` and `dataset/class1-cat/`: the images (1000 each).
-- `docs/`: handover notes.
 
-## How to run
-The notebook is set up for the school **data science server**.
+- [Shared notebook](CA3-cnn-cat-or-wildlife.ipynb) contains the development and evaluation code, saved results and figures.
+- `dataset/class0-wildlife/` and `dataset/class1-cat/` contain 1,000 JPEGs per class. Class 0 is wildlife and class 1 is cat.
+- [Split manifest](ca3_split_manifest.csv) gives the fixed 1,280 training, 320 validation and 400 test image IDs with labels and SHA-256 hashes.
+- [Test predictions](ca3_test_predictions.csv) gives one row per test image, including the true class, both predicted classes and both models' scores.
 
-1. Upload `CA3-cnn-cat-or-wildlife.ipynb` and the whole `dataset/` folder to the **same directory** on the data science server. The notebook reads images from the relative path `dataset/`, so both must sit side by side.
-2. Make sure `dataset/` contains only the two class folders (`class0-wildlife`, `class1-cat`).
-3. Open the notebook in JupyterLab and select a Python 3 kernel.
-4. Run all cells from top to bottom.
+## Working from the results
+
+Use the repository root as the kernel's working directory so the notebook can find `dataset/` and both CSVs. The verified college environment used Python 3.10.13, TensorFlow 2.12.0 and scikit-learn 1.2.2. The handover lists the selected checkpoint files and their intended location for XAI. [Member 3 handover](docs/member-3-handover.md)
