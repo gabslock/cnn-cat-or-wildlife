@@ -1,1 +1,4 @@
 .DS_Store
+.venv/
+ca3_cnn_checkpoints_*/
+ca3_tree_checkpoints_*/
