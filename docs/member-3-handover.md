@@ -1,12 +1,12 @@
 # Member 3 handover
 
-Use the shared notebook at the integrated `dev` revision to start Section 5. Sections 3 and 4 were completed in the results commit below. The notebook and both CSVs belong together. [Sections 3 and 4 results commit](https://github.com/gabslock/cnn-cat-or-wildlife/commit/dfc2b5592e0fa00bd08d78c4c74c415f2b61493b)
+Sections 3 and 4 were completed in the results commit below. Section 5 builds on the same models and test inputs. The notebook and both CSVs belong together. [Sections 3 and 4 results commit](https://github.com/gabslock/cnn-cat-or-wildlife/commit/dfc2b5592e0fa00bd08d78c4c74c415f2b61493b)
 
 ## Files and environment
 
-Open [the shared notebook](../CA3-cnn-cat-or-wildlife.ipynb) from a checkout containing `dataset/`, the [split manifest](../ca3_split_manifest.csv) and the [test predictions](../ca3_test_predictions.csv). Set the kernel's working directory to that checkout root. The verified environment used **Python 3.10.13, TensorFlow 2.12.0 and scikit-learn 1.2.2**.
+Open [the shared notebook](../CA3_cnn_cat_or_wildlife.ipynb) from a checkout containing `dataset/`, the [split manifest](../ca3_split_manifest.csv) and the [test predictions](../ca3_test_predictions.csv). Set the kernel's working directory to that checkout root. The verified environment used **Python 3.10.13, TensorFlow 2.12.0 and scikit-learn 1.2.2**.
 
-The selected [CNN weights](../models/cnn_two_block.weights.h5) and [fitted decision tree](../models/decision_tree.joblib) are included under `models/`. Pull `dev` to get the checkpoints alongside the notebook and CSVs.
+The selected [CNN weights](../models/cnn_two_block.weights.h5) and [fitted decision tree](../models/decision_tree.joblib) under `models/` are the reference models for Sections 4 and 5.
 
 | File | SHA-256 |
 | --- | --- |
@@ -15,7 +15,7 @@ The selected [CNN weights](../models/cnn_two_block.weights.h5) and [fitted decis
 | `ca3_split_manifest.csv` | `fecf221c3947652065ce2341597d86da1c111eb5d5ea1ec136358fcf2382d21b` |
 | `ca3_test_predictions.csv` | `dfbe91c6472495acdf30b87f43737c6672e578050fa44e090f626a8a35037836` |
 
-Both selected checkpoints were reloaded successfully. Use the architecture in the notebook's **# Train the two-block CNN** cell to build the CNN and load its weights. The tree artifact contains the fitted model, 20 ordered feature names and the class mapping. Load that verified file with joblib in the recorded scikit-learn environment.
+The notebook setup cell defines `load_report_models(feature_names)`. Sections 4 and 5 use it to verify the checkpoints, rebuild the CNN and check the tree's ordered features and class mapping. Use the recorded scikit-learn environment when running the notebook.
 
 ## Finished evaluation
 

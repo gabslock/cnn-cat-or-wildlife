@@ -1,0 +1,11 @@
+tensorflow-cpu==2.12.0
+jax==0.4.30
+numpy==1.23.5
+scikit-learn==1.2.2
+scikit-image==0.21.0
+opencv-python-headless==4.8.1.78
+Pillow==11.3.0
+matplotlib==3.9.4
+joblib==1.6.0
+ipykernel==7.4.0
+nbconvert==7.18.0
