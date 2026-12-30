@@ -6,18 +6,55 @@ Group project for CA3 (Human Centric Deep Learning 2026, TU Dublin HCAIM).
 
 The project classifies animal faces as cat or wildlife. The black-box CNN uses 64 × 64 RGB inputs. The glass-box decision tree uses 20 features from RGB colour statistics, GLCM texture and local binary patterns.
 
-Sections 3 to 6 and the conclusion are written. On the same 400 test images, the two-block CNN reached 94% accuracy and the depth-5 decision tree 72%. Sections 1, 2 and 7 still need work before submission.
+The integrated notebook is ready for team review in [pull request #2](https://github.com/gabslock/cnn-cat-or-wildlife/pull/2) (`ca3-integration` into `dev`). It is not yet ready for submission. On the same 400 test images, the two-block CNN reached 94% accuracy and the depth-5 decision tree reached 72%. No further model development or retraining is planned.
 
-| Notebook section | Status |
-| --- | --- |
-| 1. Introduction | In progress: rationale and dataset citation to be completed |
-| 2. Dataset and pre-processing | Code complete, data bias analysis to be added |
-| 3. Model development | Complete |
-| 4. Model performance evaluation | Complete, with a checkpoint replay for the reported results |
-| 5. Explainable AI | Written: Grad-CAM, decision paths and background edits on eight test images |
-| 6. Discussion | Written, awaiting group review |
-| 7. Student individual contribution | In progress: two of four entries added |
-| 8. Summary and conclusion | Written, awaiting group review |
+| Notebook section | Owner | Status |
+| --- | --- | --- |
+| 1. Introduction | Member 1 | In progress: expand the rationale and correct the dataset citation |
+| 2. Dataset and pre-processing | Member 1 | Code complete; strengthen bias analysis, align split description and meet the word limit |
+| 3. Model development | Member 2 | Complete, ready for team review |
+| 4. Model performance evaluation | Member 2 | Complete, with checkpoint replay for the reported results |
+| 5. Explainable AI | Member 3 | Written: Grad-CAM, decision paths and background edits on eight test images; review pending |
+| 6. Discussion | Member 4 | Written, review pending |
+| 7. Student individual contribution | All members | Members 2 and 4 complete; Members 1 and 3 pending |
+| 8. Summary and conclusion | Member 4 | Written, review pending |
+| AI declaration | Member 4 (team coordination) | Finalisation pending |
+
+## Remaining work
+
+**Member 1 — Sections 1, 2 and 7**
+
+- Expand the introduction, problem context and dataset selection rationale, within the 400-word Section 1 limit.
+- Replace the Safe Links placeholder with the actual dataset citation.
+- Strengthen the data bias analysis. Balanced class counts alone do not establish balanced wildlife species, backgrounds or other image characteristics.
+- Align the preprocessing description with the final shared split: 1,280 training (64%), 320 validation (16%) and 400 test images (20%).
+- Bring Section 2 within its 400-word limit.
+- Add the individual contribution to Section 7.
+
+**Member 2 — Sections 3, 4 and 7**
+
+- Notebook sections and individual contribution complete. Address any concrete issues identified during team review; no model changes planned.
+
+**Member 3 — Sections 5 and 7**
+
+- Review the integrated XAI results and explanations.
+- Add the individual contribution to Section 7.
+
+**Member 4 — Sections 6 and 8**
+
+- Review the integrated discussion and conclusion.
+- Coordinate the final signed AI-use declaration in accordance with the lecturer's guidance and actual use.
+
+## Final group checklist
+
+- [ ] All four members review the integrated notebook and resolve outstanding section-specific issues.
+- [ ] Confirm all four student details and individual contributions appear in the notebook.
+- [ ] Complete a final end-to-end checkpoint replay using the documented environment and verify the outputs and explanations.
+- [ ] Audit the notebook against the brief, rubric, section limits and overall 3,000–4,500-word range.
+- [ ] Finalise the required signed AI-use declaration.
+- [ ] Approve and merge the integration pull request after team review.
+- [ ] Export the final notebook to HTML or PDF alongside the `.ipynb` file.
+- [ ] Each student prepares a separate contribution document (maximum 500 words), prepares their presentation and Q&A, and uploads the required project files and their contribution document.
 
 Handover notes: [Gabriel](docs/gabriel-handover.md) · [Member 2 to Member 3](docs/member-3-handover.md) · [Member 3 to Member 4](docs/member-4-handover.md)
 
